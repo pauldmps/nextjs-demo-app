@@ -1,0 +1,3 @@
+{ next: { revalidate: false } } // Cache forever at build time
+{ next: { revalidate: 60 } } // Revalidate every 60 seconds
+{ cache: 'no-store' } // Always fetch fresh
