@@ -1,11 +1,33 @@
-const Home = async () => {
-  const response = await fetch("https://jsonplaceholder.typicode.com/posts/1", { next: { revalidate: 60 } });
-  const data = await response.json();
-  console.log("Home data:", data);
+"use client";
+
+import {
+  useAddPostMutation,
+  useGetPostByIdQuery,
+  useLazyGetPostByIdQuery,
+  useUploadFileMutation,
+} from "@/redux/posts.api";
+import { useMemo } from "react";
+
+const Home = ({id}: { id: number | undefined }) => {
+  // const [getPostById, { data, error, isLoading }] = useLazyGetPostByIdQuery();
+  const [uploadFile, { data: addPostData }] = useUploadFileMutation();
+  const { data, error, isLoading } = useGetPostByIdQuery(id as number, { skip: !id });
+
+  const handleClick = async () => {
+    // const { data } = await addPost({
+    //   title: "New Post",
+    //   body: "This is the body of the new post.",
+    //   userId: 1,
+    // });
+    // console.log(data);
+  };
+
   return (
     <div>
-      <div>{data.title}</div>
-      <div>{data.body}</div>
+      <div>{data?.title}</div>
+      <div>{data?.body}</div>
+      <input type="file" onChange={e => uploadFile(e.target.files![0])} />
+      <button onClick={handleClick}>Load Data</button>
     </div>
   );
 };
